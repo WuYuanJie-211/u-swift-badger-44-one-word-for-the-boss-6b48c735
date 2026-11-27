@@ -10,7 +10,7 @@ The entry is a single word, written to the output by `main.ts`.
 
 ## The word
 
-**Hovercraft** — the boss who hovers over your shoulder, drifting from desk to desk, never quite landing and never quite leaving. Funny, true, and fresh: a concrete image instead of a tired label.
+**Optional** — the boss whose presence adds nothing: the team would run exactly the same without him. Short, instant, and humiliating in the plainest possible way.
 
 ## Run
 
