@@ -1,13 +1,24 @@
-import * as fs from "fs";
+import { mkdirSync, writeFileSync, readFileSync, chmodSync, statSync } from "node:fs";
 
-const word = "Hovercraft";
-const outPath = "/output/entry.txt";
+const WORD = "Metronome";
+const OUT = "/output/entry.txt";
 
-// Gate check: exactly one word, up to 30 characters, no spaces or punctuation.
-if (!/^[A-Za-z]+$/.test(word) || word.length > 30) {
-  throw new Error(`entry must be a single word of at most 30 letters, got: ${JSON.stringify(word)}`);
+function fail(message: string): never {
+  console.error(`entry rejected: ${message}`);
+  process.exit(1);
 }
 
-fs.writeFileSync(outPath, word, { encoding: "utf8", mode: 0o644 });
-fs.chmodSync(outPath, 0o644);
-console.log(`wrote ${word.length}-letter entry to ${outPath}`);
+if (!/^[A-Za-z]+$/.test(WORD)) fail("word must contain letters only");
+if (WORD.length > 30) fail("word must be at most 30 characters");
+if (WORD.toLowerCase() === "hovercraft") fail("word duplicates the rejected round-1 entry");
+
+mkdirSync("/output", { recursive: true });
+writeFileSync(OUT, WORD, { encoding: "utf8", mode: 0o644 });
+chmodSync(OUT, 0o644);
+
+const back = readFileSync(OUT, "utf8");
+if (back !== WORD) fail("read-back mismatch");
+const mode = statSync(OUT).mode & 0o777;
+if (mode !== 0o644) fail(`output mode is ${mode.toString(8)}, expected 644`);
+
+console.log(`wrote ${WORD} to ${OUT}`);
